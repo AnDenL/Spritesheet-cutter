@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3 uid="uid://dws2novlelp75"]
+
+[ext_resource type="Script" uid="uid://be3lt5iclsg4b" path="res://addons/spritesheet_cutter/spritesheet_cutter.gd" id="1_gdpcu"]
+
+[node name="spritesheet_cutter" type="Control"]
+texture_filter = 1
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 300.0
+focus_mode = 2
+script = ExtResource("1_gdpcu")
+
+[node name="SelectionLayer" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button _Export_" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -41.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Export"
+
+[node name="Button _Slice_" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -53.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 41.0
+grow_horizontal = 0
+text = "Slice"
+
+[node name="Button _Clear_" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -41.0
+offset_right = 59.0
+offset_bottom = -10.0
+grow_vertical = 0
+text = "Clear"
+
+[node name="GridToggle" type="CheckBox" parent="."]
+custom_minimum_size = Vector2(21.145, 0)
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 102.0
+offset_bottom = 41.0
+button_pressed = true
+text = "Use grid"
+
+[node name="GridSizeX" type="SpinBox" parent="GridToggle"]
+layout_mode = 0
+offset_left = 91.0
+offset_right = 177.562
+offset_bottom = 32.0
+max_value = 999.0
+value = 16.0
+rounded = true
+
+[node name="GridSizeY" type="SpinBox" parent="GridToggle"]
+layout_mode = 0
+offset_left = 180.0
+offset_right = 266.562
+offset_bottom = 32.0
+max_value = 999.0
+value = 16.0
+rounded = true
+
+[connection signal="pressed" from="Button _Export_" to="." method="_on_export_button_pressed"]
+[connection signal="pressed" from="Button _Slice_" to="." method="_on_slice_button_pressed"]
+[connection signal="pressed" from="Button _Clear_" to="." method="_on_clear_button_pressed"]
