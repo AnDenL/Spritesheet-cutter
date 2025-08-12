@@ -6,15 +6,9 @@ var button
 
 func _enter_tree():
 	dock = preload("res://addons/spritesheet_cutter/spritesheet_cutter.tscn").instantiate()
-	add_control_to_dock(DOCK_SLOT_RIGHT_UL, dock)
-	dock.visible = false
 
-	button = Button.new()
-	button.text = "Sprite Cutter"
-	button.toggle_mode = true
-	button.set_pressed(false)
-	button.connect("toggled", Callable(self, "_on_button_toggled"))
-	add_control_to_container(CONTAINER_TOOLBAR, button)
+	add_control_to_bottom_panel(dock, "Sprite Cutter")
+	make_bottom_panel_item_visible(dock)
 
 	var fs_dock = EditorInterface.get_file_system_dock().get_child(3).get_child(0)
 	fs_dock.connect("cell_selected", Callable(self, "_on_files_selected"))
